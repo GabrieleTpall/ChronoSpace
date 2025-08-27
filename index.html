@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+  <title>Orme nello Spazio</title>
+  <meta name="theme-color" content="#1f1b13">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Schermata iniziale -->
+    <section id="screen-home" class="screen visible">
+      <div class="card">
+        <h1>Orme nello Spazio</h1>
+        <p class="tagline">Ricomponi gli indizi, missione dopo missione. Dalla corsa allo spazio alle nuove frontiere.</p>
+        <p class="note">
+          Le regole sono semplici: per ogni missione scegli gli <b>indizi corretti</b> — Vettore di lancio, Anno, Agenzia, Obiettivo, Strumenti a bordo, Durata.
+          Se sbagli <b>torni alla missione precedente</b>. Ogni 5 missioni c'è un <b>checkpoint</b> che salva i tuoi progressi.
+        </p>
+        <button id="btn-start" class="btn primary">Gioca</button>
+        <div class="footer-hint">Interfaccia ottimizzata per smartphone • Stile vintage • Voce narrante inclusa</div>
+      </div>
+    </section>
+
+    <!-- Schermata di gioco -->
+    <section id="screen-game" class="screen">
+      <header class="hud">
+        <div class="hud-left">
+          <span id="progress"></span>
+          <span id="checkpoint" class="checkpoint">Checkpoint: 0</span>
+        </div>
+        <div class="hud-right">
+          <button id="btn-mute" class="btn ghost" aria-pressed="false">🔈 Voce ON</button>
+        </div>
+      </header>
+
+      <div class="card">
+        <h2 id="mission-title">Missione</h2>
+        <img id="mission-image" alt="Immagine missione" style="width:100%;border-radius:12px;margin:8px 0;box-shadow:0 4px 16px rgba(0,0,0,0.15);" />
+        <p class="mission-hint">Scegli gli indizi corretti per completare questa missione.</p>
+
+        <div id="indizi">
+          <!-- Dropdown generati via JS -->
+        </div>
+
+        <div class="actions">
+          <button id="btn-conferma" class="btn primary">Conferma indizi</button>
+          <button id="btn-salta" class="btn ghost">Salta (torni alla precedente)</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Overlay completamento -->
+    <section id="overlay" class="overlay hidden" aria-hidden="true">
+      <div class="overlay-card card">
+        <h3>✅ Missione completata</h3>
+        <h4 id="overlay-title"></h4>
+        <p id="overlay-desc" class="overlay-desc"></p>
+
+        <div class="overlay-actions">
+          <button id="btn-riascolta" class="btn">🔁 Riascolta la missione</button>
+          <button id="btn-avanti" class="btn primary">Prossima missione ⟶</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
